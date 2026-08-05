@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fondo degradado azul oscuro con brillos radiales neón -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Capa base: degradado oscuro -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="#050D1A"
+                android:centerColor="#0A1428"
+                android:endColor="#050D1A"
+                android:type="linear"/>
+        </shape>
+    </item>
+    <!-- Brillo radial superior -->
+    <item
+        android:left="-100dp"
+        android:right="-100dp"
+        android:top="-100dp">
+        <shape android:shape="oval">
+            <gradient
+                android:startColor="#1A00E5FF"
+                android:centerColor="#0500E5FF"
+                android:endColor="#00000000"
+                android:type="radial"
+                android:gradientRadius="300dp"/>
+        </shape>
+    </item>
+    <!-- Brillo radial inferior -->
+    <item
+        android:left="-100dp"
+        android:right="-100dp"
+        android:bottom="-100dp">
+        <shape android:shape="oval">
+            <gradient
+                android:startColor="#1A00BFFF"
+                android:centerColor="#0500BFFF"
+                android:endColor="#00000000"
+                android:type="radial"
+                android:gradientRadius="300dp"/>
+        </shape>
+    </item>
+</layer-list>
