@@ -1,5 +1,6 @@
 package com.tareasneon.app.adapters;
 
+import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -9,13 +10,10 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.firebase.firestore.DocumentSnapshot;
 import com.tareasneon.app.R;
 import com.tareasneon.app.models.Tarea;
 
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
@@ -25,29 +23,27 @@ import java.util.Locale;
  */
 public class TareaAdapter extends RecyclerView.Adapter<TareaAdapter.TareaViewHolder> {
     
-    private List<DocumentSnapshot> tareasList;
-    private OnTareaClickListener listener;
+    private List<Tarea> tareasList;
+    private Context context;
     private boolean mostrarAcciones;
     
-    public interface OnTareaClickListener {
-        void onTareaClick(Tarea tarea, String documentId);
-        void onEditarClick(Tarea tarea, String documentId);
-        void onEliminarClick(Tarea tarea, String documentId);
-        void onCompletarClick(Tarea tarea, String documentId);
+    public interface TareaClickListener {
+        void onTareaClick(Tarea tarea);
+        void onEditarClick(Tarea tarea);
+        void onEliminarClick(Tarea tarea);
+        void onCompletarClick(Tarea tarea);
     }
     
-    public TareaAdapter(OnTareaClickListener listener, boolean mostrarAcciones) {
-        this.tareasList = new ArrayList<>();
-        this.listener = listener;
+    private TareaClickListener listener;
+    
+    public TareaAdapter(Context context, List<Tarea> tareasList, boolean mostrarAcciones) {
+        this.context = context;
+        this.tareasList = tareasList;
         this.mostrarAcciones = mostrarAcciones;
     }
     
-    /**
-     * Actualiza la lista de tareas.
-     */
-    public void actualizarLista(List<DocumentSnapshot> nuevaLista) {
-        this.tareasList = nuevaLista != null ? nuevaLista : new ArrayList<>();
-        notifyDataSetChanged();
+    public void setOnTareaClickListener(TareaClickListener listener) {
+        this.listener = listener;
     }
     
     @NonNull
@@ -60,8 +56,7 @@ public class TareaAdapter extends RecyclerView.Adapter<TareaAdapter.TareaViewHol
     
     @Override
     public void onBindViewHolder(@NonNull TareaViewHolder holder, int position) {
-        DocumentSnapshot snapshot = tareasList.get(position);
-        Tarea tarea = snapshot.toObject(Tarea.class);
+        Tarea tarea = tareasList.get(position);
         
         if (tarea == null) return;
         
@@ -87,21 +82,12 @@ public class TareaAdapter extends RecyclerView.Adapter<TareaAdapter.TareaViewHol
         holder.tvPrioridad.setTextColor(colorPrioridad);
         
         // Mostrar u ocultar acciones
-        if (mostrarAcciones) {
+        if (mostrarAcciones && listener != null) {
             holder.btnEditar.setVisibility(View.VISIBLE);
             holder.btnEliminar.setVisibility(View.VISIBLE);
             
-            holder.btnEditar.setOnClickListener(v -> {
-                if (listener != null) {
-                    listener.onEditarClick(tarea, snapshot.getId());
-                }
-            });
-            
-            holder.btnEliminar.setOnClickListener(v -> {
-                if (listener != null) {
-                    listener.onEliminarClick(tarea, snapshot.getId());
-                }
-            });
+            holder.btnEditar.setOnClickListener(v -> listener.onEditarClick(tarea));
+            holder.btnEliminar.setOnClickListener(v -> listener.onEliminarClick(tarea));
         } else {
             holder.btnEditar.setVisibility(View.GONE);
             holder.btnEliminar.setVisibility(View.GONE);
@@ -110,12 +96,12 @@ public class TareaAdapter extends RecyclerView.Adapter<TareaAdapter.TareaViewHol
         // Click en el item
         holder.itemView.setOnClickListener(v -> {
             if (listener != null) {
-                listener.onTareaClick(tarea, snapshot.getId());
+                listener.onTareaClick(tarea);
             }
         });
     }
     
-    private int obtenerColorEstado(String estado, android.content.Context context) {
+    private int obtenerColorEstado(String estado, Context context) {
         switch (estado) {
             case "Completada":
                 return context.getColor(R.color.estado_activo);
@@ -128,7 +114,7 @@ public class TareaAdapter extends RecyclerView.Adapter<TareaAdapter.TareaViewHol
         }
     }
     
-    private int obtenerColorPrioridad(String prioridad, android.content.Context context) {
+    private int obtenerColorPrioridad(String prioridad, Context context) {
         switch (prioridad) {
             case "Alta":
                 return context.getColor(R.color.prioridad_alta);
