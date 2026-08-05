@@ -4,12 +4,14 @@ import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageButton;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.card.MaterialCardView;
 import com.tareasneon.app.R;
 import com.tareasneon.app.models.Tarea;
 
@@ -25,25 +27,20 @@ public class TareaAdapter extends RecyclerView.Adapter<TareaAdapter.TareaViewHol
     
     private List<Tarea> tareasList;
     private Context context;
+    private OnTareaClickListener listener;
     private boolean mostrarAcciones;
     
-    public interface TareaClickListener {
+    public interface OnTareaClickListener {
         void onTareaClick(Tarea tarea);
-        void onEditarClick(Tarea tarea);
-        void onEliminarClick(Tarea tarea);
-        void onCompletarClick(Tarea tarea);
+        void onTareaEdit(Tarea tarea);
+        void onTareaDelete(Tarea tarea);
     }
     
-    private TareaClickListener listener;
-    
-    public TareaAdapter(Context context, List<Tarea> tareasList, boolean mostrarAcciones) {
+    public TareaAdapter(Context context, List<Tarea> tareasList, OnTareaClickListener listener, boolean mostrarAcciones) {
         this.context = context;
         this.tareasList = tareasList;
-        this.mostrarAcciones = mostrarAcciones;
-    }
-    
-    public void setOnTareaClickListener(TareaClickListener listener) {
         this.listener = listener;
+        this.mostrarAcciones = mostrarAcciones;
     }
     
     @NonNull
@@ -62,8 +59,8 @@ public class TareaAdapter extends RecyclerView.Adapter<TareaAdapter.TareaViewHol
         
         holder.tvTitulo.setText(tarea.getTitulo());
         holder.tvDescripcion.setText(tarea.getDescripcion());
-        holder.tvEstado.setText(tarea.getEstado());
-        holder.tvPrioridad.setText(tarea.getPrioridad());
+        holder.tvEstadoChip.setText(tarea.getEstado());
+        holder.tvPrioridadChip.setText(tarea.getPrioridad());
         
         // Fecha límite
         if (tarea.getFechaLimite() != null) {
@@ -75,26 +72,24 @@ public class TareaAdapter extends RecyclerView.Adapter<TareaAdapter.TareaViewHol
         
         // Color según estado
         int colorEstado = obtenerColorEstado(tarea.getEstado(), holder.itemView.getContext());
-        holder.tvEstado.setTextColor(colorEstado);
+        holder.tvEstadoChip.setTextColor(colorEstado);
         
         // Color según prioridad
         int colorPrioridad = obtenerColorPrioridad(tarea.getPrioridad(), holder.itemView.getContext());
-        holder.tvPrioridad.setTextColor(colorPrioridad);
+        holder.tvPrioridadChip.setTextColor(colorPrioridad);
         
         // Mostrar u ocultar acciones
         if (mostrarAcciones && listener != null) {
-            holder.btnEditar.setVisibility(View.VISIBLE);
-            holder.btnEliminar.setVisibility(View.VISIBLE);
+            holder.actionButtonsContainer.setVisibility(View.VISIBLE);
             
-            holder.btnEditar.setOnClickListener(v -> listener.onEditarClick(tarea));
-            holder.btnEliminar.setOnClickListener(v -> listener.onEliminarClick(tarea));
+            holder.btnEditar.setOnClickListener(v -> listener.onTareaEdit(tarea));
+            holder.btnEliminar.setOnClickListener(v -> listener.onTareaDelete(tarea));
         } else {
-            holder.btnEditar.setVisibility(View.GONE);
-            holder.btnEliminar.setVisibility(View.GONE);
+            holder.actionButtonsContainer.setVisibility(View.GONE);
         }
         
         // Click en el item
-        holder.itemView.setOnClickListener(v -> {
+        holder.cardView.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onTareaClick(tarea);
             }
@@ -123,7 +118,7 @@ public class TareaAdapter extends RecyclerView.Adapter<TareaAdapter.TareaViewHol
             case "Baja":
                 return context.getColor(R.color.prioridad_baja);
             default:
-                return context.getColor(R.color.texto_blanco);
+                return context.getColor(R.color.blanco);
         }
     }
     
@@ -133,18 +128,22 @@ public class TareaAdapter extends RecyclerView.Adapter<TareaAdapter.TareaViewHol
     }
     
     static class TareaViewHolder extends RecyclerView.ViewHolder {
-        TextView tvTitulo, tvDescripcion, tvEstado, tvPrioridad, tvFechaLimite;
-        ImageButton btnEditar, btnEliminar;
+        TextView tvTitulo, tvDescripcion, tvEstadoChip, tvPrioridadChip, tvFechaLimite;
+        ImageView btnEditar, btnEliminar;
+        LinearLayout actionButtonsContainer;
+        MaterialCardView cardView;
         
         TareaViewHolder(View itemView) {
             super(itemView);
-            tvTitulo = itemView.findViewById(R.id.tvTituloTarea);
-            tvDescripcion = itemView.findViewById(R.id.tvDescripcionTarea);
-            tvEstado = itemView.findViewById(R.id.tvEstadoTarea);
-            tvPrioridad = itemView.findViewById(R.id.tvPrioridadTarea);
-            tvFechaLimite = itemView.findViewById(R.id.tvFechaLimiteTarea);
+            cardView = itemView.findViewById(R.id.cardViewTarea);
+            tvTitulo = itemView.findViewById(R.id.tareaTitulo);
+            tvDescripcion = itemView.findViewById(R.id.tareaDescripcion);
+            tvEstadoChip = itemView.findViewById(R.id.tareaEstadoChip);
+            tvPrioridadChip = itemView.findViewById(R.id.tareaPrioridadChip);
+            tvFechaLimite = itemView.findViewById(R.id.tareaFechaLimite);
             btnEditar = itemView.findViewById(R.id.btnEditarTarea);
             btnEliminar = itemView.findViewById(R.id.btnEliminarTarea);
+            actionButtonsContainer = itemView.findViewById(R.id.actionButtonsContainer);
         }
     }
 }
