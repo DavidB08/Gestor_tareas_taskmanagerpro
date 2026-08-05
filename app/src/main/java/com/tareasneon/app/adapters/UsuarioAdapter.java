@@ -1,5 +1,6 @@
 package com.tareasneon.app.adapters;
 
+import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -9,11 +10,9 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.firebase.firestore.DocumentSnapshot;
 import com.tareasneon.app.R;
 import com.tareasneon.app.models.Usuario;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -22,25 +21,19 @@ import java.util.List;
  */
 public class UsuarioAdapter extends RecyclerView.Adapter<UsuarioAdapter.UsuarioViewHolder> {
     
-    private List<DocumentSnapshot> usuariosList;
-    private OnUsuarioClickListener listener;
+    private List<Usuario> usuariosList;
+    private UsuarioClickListener listener;
+    private Context context;
     
-    public interface OnUsuarioClickListener {
-        void onEditarClick(Usuario usuario, String documentId);
-        void onEliminarClick(Usuario usuario, String documentId);
+    public interface UsuarioClickListener {
+        void onEditarClick(Usuario usuario);
+        void onEliminarClick(Usuario usuario);
     }
     
-    public UsuarioAdapter(OnUsuarioClickListener listener) {
-        this.usuariosList = new ArrayList<>();
+    public UsuarioAdapter(Context context, List<Usuario> usuariosList, UsuarioClickListener listener) {
+        this.context = context;
+        this.usuariosList = usuariosList;
         this.listener = listener;
-    }
-    
-    /**
-     * Actualiza la lista de usuarios.
-     */
-    public void actualizarLista(List<DocumentSnapshot> nuevaLista) {
-        this.usuariosList = nuevaLista != null ? nuevaLista : new ArrayList<>();
-        notifyDataSetChanged();
     }
     
     @NonNull
@@ -53,8 +46,7 @@ public class UsuarioAdapter extends RecyclerView.Adapter<UsuarioAdapter.UsuarioV
     
     @Override
     public void onBindViewHolder(@NonNull UsuarioViewHolder holder, int position) {
-        DocumentSnapshot snapshot = usuariosList.get(position);
-        Usuario usuario = snapshot.toObject(Usuario.class);
+        Usuario usuario = usuariosList.get(position);
         
         if (usuario == null) return;
         
@@ -66,21 +58,21 @@ public class UsuarioAdapter extends RecyclerView.Adapter<UsuarioAdapter.UsuarioV
         holder.tvEstado.setText(usuario.isEstado() ? "Activo" : "Inactivo");
         holder.tvEstado.setTextColor(
             usuario.isEstado() ? 
-            holder.itemView.getContext().getColor(R.color.estado_activo) :
-            holder.itemView.getContext().getColor(R.color.estado_inactivo)
+            holder.itemView.getContext().getColor(R.color.cian_neon) :
+            holder.itemView.getContext().getColor(android.R.color.darker_gray)
         );
         
         // Click en editar
         holder.btnEditar.setOnClickListener(v -> {
             if (listener != null) {
-                listener.onEditarClick(usuario, snapshot.getId());
+                listener.onEditarClick(usuario);
             }
         });
         
         // Click en eliminar
         holder.btnEliminar.setOnClickListener(v -> {
             if (listener != null) {
-                listener.onEliminarClick(usuario, snapshot.getId());
+                listener.onEliminarClick(usuario);
             }
         });
     }
