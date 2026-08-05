@@ -1,48 +1,4 @@
 ```
-# Android/Gradle specific
-*.apk
-*.aar
-*.jar
-*.class
-*.dex
-*.so
-*.dylib
-*.dll
-
-# Build directories
-build/
 .gradle/
-*/build/
-
-# Local configuration file (sdk path, etc)
-local.properties
-
-# Log Files
 *.log
-
-# OS generated files
-.DS_Store
-Thumbs.db
-
-# IDE
-.idea/
-*.iml
-*.ipr
-*.iws
-.vscode/
-
-# Temporary files
-*.tmp
-*~
-*.swp
-
-# Generated files
-gen/
-out/
-bin/
-target/
-
-# Dependencies cache
-node_modules/
-vendor/bundle/
 ```
