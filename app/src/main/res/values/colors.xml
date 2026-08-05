@@ -1,5 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Colores para estilo NEÓN TRANSPARENTE (Azul/Blanco) -->
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- Fondos oscuros degradados -->
+    <color name="fondo_oscuro_principal">#050D1A</color>
+    <color name="fondo_oscuro_secundario">#0A1428</color>
+    
+    <!-- Cian y Azules Neón -->
+    <color name="cian_neon">#00E5FF</color>
+    <color name="azul_brillante">#00BFFF</color>
+    <color name="azul_suave">#4DA6FF</color>
+    <color name="azul_oscuro_neon">#0077FF</color>
+    
+    <!-- Textos -->
+    <color name="texto_blanco">#FFFFFF</color>
+    <color name="texto_secundario">#B3FFFFFF</color>
+    
+    <!-- Vidrio (Glassmorphism) -->
+    <color name="vidrio_sutil">#14FFFFFF</color>
+    <color name="vidrio_claro">#1FFFFFFF</color>
+    <color name="vidrio_borde">#80FFFFFF</color>
+    
+    <!-- Estados -->
+    <color name="estado_activo">#00FF88</color>
+    <color name="estado_inactivo">#FF4444</color>
+    <color name="prioridad_alta">#FF3366</color>
+    <color name="prioridad_media">#FFAA00</color>
+    <color name="prioridad_baja">#00E5FF</color>
+    
+    <!-- Transparentes -->
+    <color name="transparente">#00000000</color>
+    <color name="negro_semitransparente">#80000000</color>
 </resources>

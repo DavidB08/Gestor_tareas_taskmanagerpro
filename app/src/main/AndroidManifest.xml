@@ -1,27 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+    package="com.tareasneon.app">
+
+    <uses-permission android:name="android.permission.INTERNET"/>
 
     <application
         android:allowBackup="true"
-        android:dataExtractionRules="@xml/data_extraction_rules"
-        android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.TaskManagerPro">
-        <activity
-            android:name=".MainActivity"
-            android:exported="true"
-            android:theme="@style/Theme.TaskManagerPro"
-            android:windowSoftInputMode="adjustResize">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
+        android:theme="@style/Theme.TareasNeon">
 
-                <category android:name="android.intent.category.LAUNCHER" />
+        <!-- SplashActivity - Punto de entrada -->
+        <activity
+            android:name=".activities.SplashActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-    </application>
 
+        <!-- LoginActivity - Pantalla 1 -->
+        <activity android:name=".activities.LoginActivity"/>
+
+        <!-- RegistroActivity - Pantalla 2 -->
+        <activity android:name=".activities.RegistroActivity"/>
+
+        <!-- AdminDashboardActivity - Pantalla 3 (Admin) -->
+        <activity android:name=".activities.AdminDashboardActivity"/>
+
+        <!-- UsuariosActivity - Pantalla 4 (Admin) -->
+        <activity android:name=".activities.UsuariosActivity"/>
+
+        <!-- TareasAdminActivity - Pantalla 5 (Admin) -->
+        <activity android:name=".activities.TareasAdminActivity"/>
+
+        <!-- TareasColaboradorActivity - Pantalla 6 (Colaborador) -->
+        <activity android:name=".activities.TareasColaboradorActivity"/>
+
+        <!-- MisTareasActivity - Pantalla 7 (Usuario) -->
+        <activity android:name=".activities.MisTareasActivity"/>
+
+        <!-- FormularioTareaActivity - Pantalla 8 (Todos según rol) -->
+        <activity android:name=".activities.FormularioTareaActivity"/>
+
+    </application>
 </manifest>
