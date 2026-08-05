@@ -12,8 +12,8 @@
     <color name="azul_oscuro_neon">#0077FF</color>
     
     <!-- Textos -->
-    <color name="texto_blanco">#FFFFFF</color>
-    <color name="texto_secundario">#B3FFFFFF</color>
+    <color name="blanco">#FFFFFF</color>
+    <color name="blanco_secundario">#B3FFFFFF</color>
     
     <!-- Vidrio (Glassmorphism) -->
     <color name="vidrio_sutil">#14FFFFFF</color>
