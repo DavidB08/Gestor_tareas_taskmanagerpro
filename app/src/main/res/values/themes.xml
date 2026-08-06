@@ -30,7 +30,6 @@
     <!-- TextInputLayout con estilo vidrio y stroke cian -->
     <style name="Widget.TareasNeon.TextInputLayout" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
         <item name="boxStrokeColor">@color/cian_neon</item>
-        <item name="boxStrokeColorFocused">@color/cian_neon</item>
         <item name="hintTextColor">@color/cian_neon</item>
         <item name="android:textColorHint">@color/texto_secundario</item>
         <item name="boxCornerRadiusTopStart">16dp</item>
