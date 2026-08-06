@@ -1,47 +1,6 @@
-# Android build artifacts
-*.apk
-*.aar
-*.jar
-*.so
-*.dex
-*.class
-
-# Android build directories
+```
+# Build artifacts
 build/
-.gradle/
-captures/
-.externalNativeBuild/
-
-# IDE files
-.idea/
-*.iml
-*.iws
-*.swp
-*.swo
-
-# Environment and temp files
-.env
-.env.local
-*.tmp
-*.log
-
-# System files
-.DS_Store
-Thumbs.db
-
-# Python related (if applicable)
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-.Python
-venv/
-.venv/
-pip-log.txt
-pip-delete-this-directory.txt
-.tox/
-.coverage
-coverage/
-htmlcov/
-.pytest_cache/
-.mypy_cache/
+# Configuration cache reports
+**/configuration-cache/
+```
